@@ -93,3 +93,34 @@ window.addEventListener('scroll', () => {
     toTop.classList.toggle('show', window.scrollY > 500);
 }, { passive: true });
 toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeToggle');
+function label() { themeBtn.textContent = root.getAttribute('data-bs-theme') === 'light' ? '☾ Night mode' : '☀ Matcha mode'; }
+themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-bs-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-bs-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    label();
+});
+label();
+
+document.querySelectorAll('.flip').forEach(card => {
+    card.addEventListener('click', () => card.setAttribute('aria-pressed', card.classList.toggle('flipped')));
+});
+
+document.addEventListener('click', e => {
+    if (reduceMotion) return;
+    for (let i = 0; i < 3; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'heart';
+        heart.textContent = '♡';
+        heart.style.left = (e.clientX + Math.random() * 30 - 15) + 'px';
+        heart.style.top = (e.clientY + Math.random() * 20 - 10) + 'px';
+        heart.style.fontSize = (14 + Math.random() * 14) + 'px';
+        heart.style.color = i === 1 ? '#E58FAE' : 'var(--pink)';
+        heart.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+        heart.addEventListener('animationend', () => heart.remove());
+        document.body.appendChild(heart);
+    }
+});
