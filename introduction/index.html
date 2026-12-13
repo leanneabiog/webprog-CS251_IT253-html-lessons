@@ -2,6 +2,7 @@
 <html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
+    <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-bs-theme",t)}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Leanne's Introduction</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap">
@@ -28,6 +29,7 @@
         <li class="nav-item"><a class="nav-link" href="#goals">Goals</a></li>
         <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
       </ul>
+      <button id="themeToggle" class="btn btn-outline-rose btn-sm ms-lg-3 mt-2 mt-lg-0" type="button" aria-label="Switch between night and matcha mode"></button>
     </div>
   </div>
 </nav>
@@ -133,32 +135,49 @@
   <section id="hobbies" class="reveal py-4">
     <span class="badge tag">Things I enjoy</span>
     <h2 class="serif pink">Hobbies &amp; Interests</h2>
-    <div class="row g-4">
-      <div class="col-md-6">
-        <div class="card hobby-card h-100"><div class="card-body">
-          <h3 class="serif pink card-title">My Hobbies ♡</h3>
-          <ul>
-            <li>Dancing <i>(Femme and Contemporary)</i></li>
-            <li>Watching movies and series</li>
-            <li>Exploring cafes, exhibits, and museums</li>
-            <li>Playing Video Games</li>
-            <li>Making Matcha, Hojicha, &amp; Coffee <i>(I'm a part-time barista!)</i></li>
-          </ul>
-        </div></div>
+    <p class="soft">Tap a card to flip it ♡</p>
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-4">
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-inner">
+          <span class="flip-face flip-front"><span class="fs-1">💃</span><span class="serif pink fs-4">Dancing</span></span>
+          <span class="flip-face flip-back">Femme and Contemporary. My dance videos are in the gallery.</span>
+        </span></button>
       </div>
-      <div class="col-md-6">
-        <div class="card hobby-card gold h-100"><div class="card-body">
-          <h3 class="serif pink card-title">My Likes ♡</h3>
-          <ul>
-            <li>Anything related to art</li>
-            <li>Matcha, Hojicha, &amp; Coffee</li>
-            <li>Animals &amp; Flowers <i>(especially Lilies)</i></li>
-            <li>Taking photos <i>(i LOVE photobooths &amp; shoots)</i></li>
-            <li>Dating Shows and RomComs</li>
-          </ul>
-        </div></div>
+      <div class="col-6 col-md-4">
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-inner">
+          <span class="flip-face flip-front"><span class="fs-1">🎬</span><span class="serif pink fs-4">Movies &amp; series</span></span>
+          <span class="flip-face flip-back">Dating shows and rom-coms are my favorites.</span>
+        </span></button>
+      </div>
+      <div class="col-6 col-md-4">
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-inner">
+          <span class="flip-face flip-front"><span class="fs-1">🏛️</span><span class="serif pink fs-4">Cafes, exhibits &amp; museums</span></span>
+          <span class="flip-face flip-back">Some of my exhibit photos are in the gallery.</span>
+        </span></button>
+      </div>
+      <div class="col-6 col-md-4">
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-inner">
+          <span class="flip-face flip-front"><span class="fs-1">🎮</span><span class="serif pink fs-4">Video games</span></span>
+          <span class="flip-face flip-back">Player 1, ready ♡</span>
+        </span></button>
+      </div>
+      <div class="col-6 col-md-4">
+        <button type="button" class="flip" aria-pressed="false"><span class="flip-inner">
+          <span class="flip-face flip-front"><span class="fs-1">🍵</span><span class="serif pink fs-4">Matcha, hojicha &amp; coffee</span></span>
+          <span class="flip-face flip-back">I'm a part-time barista! My latte art is in the gallery.</span>
+        </span></button>
       </div>
     </div>
+    <div class="card hobby-card gold"><div class="card-body">
+      <h3 class="serif pink card-title">My Likes ♡</h3>
+      <ul class="mb-0">
+        <li>Anything related to art</li>
+        <li>Matcha, Hojicha, &amp; Coffee</li>
+        <li>Animals &amp; Flowers <i>(especially Lilies)</i></li>
+        <li>Taking photos <i>(i LOVE photobooths &amp; shoots)</i></li>
+        <li>Dating Shows and RomComs</li>
+      </ul>
+    </div></div>
   </section>
 
   <section id="goals" class="panel reveal">
