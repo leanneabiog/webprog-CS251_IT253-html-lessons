@@ -2,7 +2,8 @@ document.documentElement.classList.add('js');
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const phrases = ['a Computer Science student', 'a part-time barista', 'a dancer', 'a future developer', 'a sunshine','a yapper'];
+/* type effect */
+const phrases = ['a 2nd Year Computer Science student', 'a part-time barista at a local cafe', 'a contemporary and femme dancer', 'a future developer or software engineer','a hyper person and yapper'];
 const typedEl = document.getElementById('typed');
 let p = 0, c = 0, deleting = false;
 
@@ -16,6 +17,7 @@ function type() {
 }
 if (reduceMotion) typedEl.textContent = phrases[0]; else type();
 
+/* skills */
 const skills = [
     { name: 'HTML & CSS', level: 75 },
     { name: 'JavaScript', level: 60 },
@@ -41,50 +43,7 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-const videos = ['contemporary', 'femme', 'female_dancehall'];
-const photos = [
-    ['exhibit_one.jpg', 'Exhibit photo number 1'],
-    ['flowers.jpg', 'Flowers photo - Lilies'],
-    ['exhibit_two.jpg', 'Exhibit photo number 2'],
-    ['photobooth_one.jpg', 'Photobooth with Gwen'],
-    ['photobooth_two.jpg', 'Photobooth with Veris & Euni'],
-    ['photobooth_three.jpg', 'Photobooth with Ash'],
-    ['dance.jpg', 'Photo after our dance performance'],
-    ['photobooth_four.jpg', 'Photobooth with Pen, Sai, and Wayne'],
-    ['host.jpg', 'Photo of me hosting with Veris'],
-    ['bear_latte.png', 'Hot white mocha latte with bear art I made'],
-    ['barista.jpg', 'Photo of me working as a barista'],
-    ['capybara_latte.png', 'Hot white mocha latte with capybara art I made']
-];
-const grid = document.getElementById('galleryGrid');
-grid.innerHTML =
-    videos.map(v => `
-        <div class="col-12 col-md-4 gallery-item" data-type="video">
-            <video class="gallery-video" controls><source src="videos/${v}.mp4" type="video/mp4"></video>
-        </div>`).join('') +
-    photos.map(([file, alt]) => `
-        <div class="col-6 col-md-4 col-lg-3 gallery-item" data-type="photo">
-            <img src="images/${file}" alt="${alt}" class="gallery-image" loading="lazy">
-        </div>`).join('');
-
-document.getElementById('galleryFilter').addEventListener('click', e => {
-    const btn = e.target.closest('button');
-    if (!btn) return;
-    document.querySelectorAll('#galleryFilter .btn').forEach(b => b.classList.toggle('active', b === btn));
-    grid.querySelectorAll('.gallery-item').forEach(item => {
-        item.classList.toggle('d-none', btn.dataset.filter !== 'all' && item.dataset.type !== btn.dataset.filter);
-    });
-});
-
-const photoModal = new bootstrap.Modal(document.getElementById('photoModal'));
-grid.addEventListener('click', e => {
-    if (!e.target.matches('.gallery-image')) return;
-    document.getElementById('photoBig').src = e.target.src;
-    document.getElementById('photoBig').alt = e.target.alt;
-    document.getElementById('photoCaption').textContent = e.target.alt;
-    photoModal.show();
-});
-
+/* progress bar */
 const bar = document.getElementById('progress');
 const toTop = document.getElementById('toTop');
 window.addEventListener('scroll', () => {
@@ -94,6 +53,7 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
+/* night / matcha mode */
 const root = document.documentElement;
 const themeBtn = document.getElementById('themeToggle');
 function label() { themeBtn.textContent = root.getAttribute('data-bs-theme') === 'light' ? '☾ Night mode' : '☀ Matcha mode'; }
@@ -105,10 +65,12 @@ themeBtn.addEventListener('click', () => {
 });
 label();
 
+/* flip cards */
 document.querySelectorAll('.flip').forEach(card => {
     card.addEventListener('click', () => card.setAttribute('aria-pressed', card.classList.toggle('flipped')));
 });
 
+/* heart click */
 document.addEventListener('click', e => {
     if (reduceMotion) return;
     for (let i = 0; i < 3; i++) {
